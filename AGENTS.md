@@ -38,6 +38,7 @@ scripts/
                             docs/directory.json, docs/sitemap.xml  (CI runs --check)
   check_links.py            checks every directory entry is alive and unarchived (monthly workflow)
 tests/              offline (test_parsing/registry/docs/cli) + live (test_live, -m live)
+deploy.sh           publishes docs/ to https://openagent.mikahanninen.dev (rsync + nginx + certbot)
 ```
 
 ## Three delivery modes (one codebase)

@@ -1,7 +1,7 @@
 {
   "name": "Finnish Open Agent directory",
   "source": "https://github.com/mikahanninen/finnish-open-agent/blob/main/ecosystem/registry.yaml",
-  "site": "https://mikahanninen.github.io/finnish-open-agent/",
+  "site": "https://openagent.mikahanninen.dev/",
   "last_checked": "2026-12-13",
   "notice": "Link-only directory. Licenses are recorded as stated at the source on the 'checked' date; verify before use. Listing is not an endorsement.",
   "categories": [

@@ -152,7 +152,7 @@ components** — models, runtimes, agent frameworks, MCP servers, skills and too
 project stays owned by its author under its own license; nothing is copied here. Each entry
 records its license and the date it was last checked.
 
-- Browse and search it on the [site](https://mikahanninen.github.io/finnish-open-agent/#directory).
+- Browse and search it on the [site](https://openagent.mikahanninen.dev/#directory).
 - Read it as Markdown in [`ecosystem/CATALOG.md`](./ecosystem/CATALOG.md), or as data in
   [`docs/directory.json`](./docs/directory.json).
 - All three are generated from [`ecosystem/registry.yaml`](./ecosystem/registry.yaml).

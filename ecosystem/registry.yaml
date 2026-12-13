@@ -17,7 +17,7 @@ version: 2
 self_repo: "https://github.com/mikahanninen/finnish-open-agent"
 
 # Public address of the site (used for the sitemap and structured data).
-site_url: "https://mikahanninen.github.io/finnish-open-agent/"
+site_url: "https://openagent.mikahanninen.dev/"
 
 # Categories, in the order they appear on the site. Every entry names one.
 # Add a category only when it will have several entries worth keeping current.
