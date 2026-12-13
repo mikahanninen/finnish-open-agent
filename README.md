@@ -144,29 +144,33 @@ All configuration is via environment variables (see [`.env.example`](./.env.exam
 | `FOA_TRANSPORT` | `stdio` | `stdio` (local) or `http` (remote streamable HTTP) |
 | `FOA_HOST` / `FOA_PORT` | `127.0.0.1` / `8000` | Bind address for HTTP transport |
 
-## 🇫🇮 Community collection
+## 🇫🇮 Directory
 
-Beyond this repo's own tools, `finnish-open-agent` curates a directory of **other people's**
-Finnish skills, MCP servers, and agentic tools. It's link-only — every project stays owned by
-its author under its own license; nothing is copied here. Browse
-[`ecosystem/CATALOG.md`](./ecosystem/CATALOG.md) (auto-generated from
-[`ecosystem/registry.yaml`](./ecosystem/registry.yaml)).
+Beyond this repo's own tools, `finnish-open-agent` curates a directory of **open AI
+components** — models, runtimes, agent frameworks, MCP servers, skills and tools — with
+**Finnish services and the Finnish language** as sections of their own. It's link-only: every
+project stays owned by its author under its own license; nothing is copied here. Each entry
+records its license and the date it was last checked.
 
-Featured community entries:
+- Browse and search it on the [site](https://mikahanninen.github.io/finnish-open-agent/#directory).
+- Read it as Markdown in [`ecosystem/CATALOG.md`](./ecosystem/CATALOG.md), or as data in
+  [`docs/directory.json`](./docs/directory.json).
+- All three are generated from [`ecosystem/registry.yaml`](./ecosystem/registry.yaml).
 
-- **[WilmAI](https://github.com/aikarjal/wilmai)** by `aikarjal` ([wilm.ai](https://www.wilm.ai/)) —
-  an open-source CLI that reads the Wilma school system (schedule, homework, grades,
-  attendance…) as clean JSON, with an AI-agent-friendly mode.
-- **[maiklubi](https://github.com/jannemakela/maiklubi)** by Janne Mäkelä — an AI-friendly CLI
-  for myclub.fi that consolidates family sports-club events, RSVPs, invoices, and notifications
-  from the terminal or an AI agent.
+Finnish community entries include **[WilmAI](https://github.com/aikarjal/wilmai)** by `aikarjal`
+(the Wilma school system as clean JSON) and
+**[maiklubi](https://github.com/jannemakela/maiklubi)** by Janne Mäkelä (myclub.fi sports-club
+events, RSVPs and invoices from the terminal or an agent).
 
-Want your project listed? Add one entry to the registry and open a PR — see
-[CONTRIBUTING.md](./CONTRIBUTING.md). To regenerate the catalog and the site's community table:
+Want a project listed? Use the
+[suggestion form](https://github.com/mikahanninen/finnish-open-agent/issues/new?template=suggest-entry.yml),
+or add one entry to the registry and open a PR — see [CONTRIBUTING.md](./CONTRIBUTING.md). To
+regenerate the catalog and the site's directory:
 
 ```bash
 uv run python scripts/render_catalog.py
-uv run python scripts/render_community_table.py
+uv run python scripts/render_directory.py
+uv run python scripts/check_links.py     # are the listed projects still alive?
 ```
 
 ## CLI / skill approach
@@ -199,12 +203,13 @@ uv run python -m pytest -m live         # optional live smoke tests against real
 uv run ruff check src tests scripts
 uv run python scripts/render_tools.py    # regenerate docs/TOOLS.md
 uv run python scripts/render_catalog.py  # regenerate ecosystem/CATALOG.md
+uv run python scripts/render_directory.py  # regenerate the site's directory
 ```
 
 GitHub Actions ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs lint, offline
 tests, and a **doc-freshness check** — a PR that changes tools or the registry without
-regenerating `docs/TOOLS.md` / `ecosystem/CATALOG.md` fails CI, so the generated markdown can
-never drift out of sync.
+regenerating `docs/TOOLS.md`, `ecosystem/CATALOG.md` or the site's directory fails CI, so the
+generated files can never drift out of sync.
 
 ## Data sources & licensing
 

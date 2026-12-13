@@ -2,7 +2,7 @@
 
 > MCP server + CLI skills exposing Finland's open data and public-service APIs (energy,
 > weather, transport, registers, civic, culture, places) as agent tools, plus a curated
-> registry of other Finnish skills/MCPs. Python, uv-managed, mostly key-less.
+> directory of open AI components and other Finnish skills/MCPs. Python, uv-managed, mostly key-less.
 
 ## Docs
 - [Tool reference (generated)](./docs/TOOLS.md): every MCP tool and its parameters
@@ -14,6 +14,7 @@
 - [Skills index](./skills/README.md): per-domain curl playbooks
 
 ## Ecosystem
-- [Community catalog (generated)](./ecosystem/CATALOG.md): other Finnish skills/MCPs
+- [Directory (generated)](./ecosystem/CATALOG.md): open AI components and other Finnish skills/MCPs
+- [Directory as JSON (generated)](./docs/directory.json): the same entries as data
 - [Registry source](./ecosystem/registry.yaml): add your project here
 - [Contributing](./CONTRIBUTING.md): how to add a tool or list a project

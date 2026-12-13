@@ -1,20 +1,92 @@
-# Finnish Open Agent — community registry
+# Finnish Open Agent — directory registry
 # ---------------------------------------------------------------------------
-# A curated index of skills, MCP servers, and agentic tools for Finnish
-# services. We LINK to each project at its source; we do NOT copy anyone's
-# code into this repo. Each author keeps ownership, license, and credit.
+# The single source of truth for the directory on the site: open AI components
+# (models, frameworks, MCP servers, skills, tools) plus skills, MCP servers and
+# agentic tools for Finnish services and the Finnish language. We LINK to each
+# project at its source; we do NOT copy anyone's code into this repo. Each
+# author keeps ownership, license, and credit.
 #
-# To add your project, open a PR that appends an entry below and run:
-#   python scripts/render_catalog.py            # regenerates ecosystem/CATALOG.md
-#   python scripts/render_community_table.py     # regenerates the site's community table
-# See CONTRIBUTING.md for the (short) inclusion criteria.
+# To add a project, open a PR that appends an entry below and run:
+#   python scripts/render_catalog.py      # regenerates ecosystem/CATALOG.md
+#   python scripts/render_directory.py    # regenerates the site's directory
+# See CONTRIBUTING.md for the (short) inclusion criteria and the field list.
 # ---------------------------------------------------------------------------
-version: 1
+version: 2
 
 # Canonical repository URL; first-party entries link here.
 self_repo: "https://github.com/mikahanninen/finnish-open-agent"
 
+# Public address of the site (used for the sitemap and structured data).
+site_url: "https://mikahanninen.github.io/finnish-open-agent/"
+
+# Categories, in the order they appear on the site. Every entry names one.
+# Add a category only when it will have several entries worth keeping current.
+categories:
+  - id: finnish-services
+    title: Finnish services & data
+    title_fi: Suomalaiset palvelut ja data
+    blurb: MCP servers, CLIs and skills that connect agents to Finnish services and open data.
+    blurb_fi: MCP-palvelimet, komentorivityökalut ja taidot, jotka kytkevät agentin suomalaisiin palveluihin ja avoimeen dataan.
+  - id: finnish-language
+    title: Finnish language
+    title_fi: Suomen kieli
+    blurb: Models and language tools built for Finnish.
+    blurb_fi: Suomea varten tehdyt mallit ja kielityökalut.
+  - id: models
+    title: Open models
+    title_fi: Avoimet mallit
+    blurb: Open-weight model families you can download and run yourself.
+    blurb_fi: Avoimet malliperheet, jotka voi ladata ja ajaa itse.
+  - id: runtimes
+    title: Running models
+    title_fi: Mallien ajaminen
+    blurb: Local and self-hosted inference, plus a gateway to put in front of it.
+    blurb_fi: Paikallinen ja itse ylläpidetty inferenssi sekä yhdyskäytävä sen eteen.
+  - id: frameworks
+    title: Agent frameworks
+    title_fi: Agenttikehykset
+    blurb: Libraries for the agent loop, tools, state and orchestration.
+    blurb_fi: Kirjastot agenttisilmukkaan, työkaluihin, tilaan ja orkestrointiin.
+  - id: mcp-skills
+    title: MCP & skills
+    title_fi: MCP ja taidot
+    blurb: The protocol, SDKs, servers and skill formats that give agents their tools.
+    blurb_fi: Protokolla, SDK:t, palvelimet ja taitomuodot, joilla agentti saa työkalunsa.
+  - id: agents
+    title: Ready-made agents
+    title_fi: Valmiit agentit
+    blurb: Open-source agents you can install and use as they are, or take apart.
+    blurb_fi: Avoimen lähdekoodin agentit, jotka voi asentaa ja ottaa käyttöön sellaisenaan tai purkaa osiin.
+  - id: automation
+    title: Browser & automation
+    title_fi: Selain ja automaatio
+    blurb: Ways for an agent to drive a browser, a desktop or a business process.
+    blurb_fi: Keinot, joilla agentti ohjaa selainta, työpöytää tai liiketoimintaprosessia.
+  - id: knowledge
+    title: Documents, search & memory
+    title_fi: Dokumentit, haku ja muisti
+    blurb: Document parsing, OCR, embeddings, vector stores and agent memory.
+    blurb_fi: Dokumenttien jäsennys, tekstintunnistus, upotukset, vektorikannat ja agentin muisti.
+  - id: speech
+    title: Speech & voice
+    title_fi: Puhe
+    blurb: Speech recognition, speech synthesis and voice-agent frameworks.
+    blurb_fi: Puheentunnistus, puhesynteesi ja ääniagenttien kehykset.
+  - id: evals
+    title: Evals & observability
+    title_fi: Evaluointi ja observointi
+    blurb: Tracing, testing and benchmarking for models and agents.
+    blurb_fi: Jäljitys, testaus ja vertailu malleille ja agenteille.
+  - id: safety
+    title: Sandboxes & security
+    title_fi: Hiekkalaatikot ja turvallisuus
+    blurb: Isolation for the code agents run, and scanners for what can go wrong.
+    blurb_fi: Eristys agentin ajamalle koodille ja skannerit sille, mikä voi mennä vikaan.
+
 entries:
+  # =========================================================================
+  # Finnish services & data
+  # =========================================================================
   # --- First-party (shipped in this repo) --------------------------------
   - id: finnish-services-mcp
     name: Finnish Services MCP
@@ -24,8 +96,11 @@ entries:
     path: src/finnish_open_agent
     license: MIT
     language: Python
+    category: finnish-services
+    scope: finnish
     domains: [energy, weather, transport, registers, civic, culture, library, health, events]
     tags: [digitraffic, fmi, prh, statistics-finland, eduskunta, finna, thl, cli]
+    checked: "2026-12-13"
     description: >-
       Open-source, portable, agent-friendly toolkit exposing Finnish open data
       as 40 tools — usable as a CLI (human), JSON (AI), or MCP server. Covers
@@ -33,6 +108,12 @@ entries:
       road/rail/marine + Digitransit routing, PRH/YTJ, avoindata.fi, Statistics
       Finland & Suomi.fi services, Eduskunta MPs & votes, Finna culture, NLS
       geocoding, libraries, THL health statistics, and events.
+    description_fi: >-
+      Avoimen lähdekoodin työkalupakki, joka tarjoaa Suomen avointa dataa 40
+      työkaluna: komentoriviltä, JSON-muodossa tai MCP-palvelimena. Kattaa
+      sähkön hinnat, Ilmatieteen laitoksen sään, Digitrafficin tie-, rata- ja
+      meriliikenteen, reittihaun, yritys- ja tilastotiedot, Suomi.fi-palvelut,
+      eduskunnan, Finnan, kirjastot, THL:n terveystilastot ja tapahtumat.
 
   - id: finnish-open-data-skill
     name: Finnish Open Data (CLI skill)
@@ -42,11 +123,17 @@ entries:
     path: skills/finnish-open-data
     license: MIT
     language: Markdown
+    category: finnish-services
+    scope: finnish
     domains: [energy, weather, transport, registers]
     tags: [curl, cli, open-data]
+    checked: "2026-12-13"
     description: >-
       A copy-pasteable curl/jq playbook for the same Finnish open APIs, for use
       when no MCP server is connected.
+    description_fi: >-
+      Kopioitava curl/jq-ohjeisto samoihin Suomen avoimiin rajapintoihin
+      tilanteisiin, joissa MCP-palvelinta ei ole kytketty.
 
   # --- Community entries (external; link-only, full credit to authors) ----
   - id: wilmai
@@ -57,9 +144,12 @@ entries:
     homepage: "https://www.wilm.ai/"
     license: MIT
     language: TypeScript
+    category: finnish-services
+    scope: finnish
     domains: [education]
     tags: [wilma, school, cli, agent-friendly, json]
     added: "2026-07-19"
+    checked: "2026-12-13"
     description: >-
       An independent, open-source CLI that reads Finland's Wilma school system —
       schedules, homework, exams, grades, attendance, messages, and news — as
@@ -81,9 +171,12 @@ entries:
     homepage: "https://maiklubi.com/"
     license: MIT
     language: TypeScript
+    category: finnish-services
+    scope: finnish
     domains: [education]
     tags: [myclub, sports-club, cli, agent-skill, json]
     added: "2026-07-21"
+    checked: "2026-12-13"
     description: >-
       An AI-friendly CLI for myclub.fi that consolidates family sports-club
       management — events, RSVPs, invoices, and notifications across multiple
@@ -94,3 +187,1683 @@ entries:
       — tapahtumat, ilmoittautumiset, laskut ja tiedotteet usealta jäseneltä ja
       seuralta — yhteen paikkaan terminaalista tai tekoälyagentista käsin. Jokainen
       komento tukee --json-tulostetta, ja repo sisältää valmiin agenttitaidon.
+
+  - id: finland-traffic-mcp
+    name: finland-traffic-mcp
+    kinds: [mcp]
+    author: krathina
+    repo: "https://github.com/krathina/finland-traffic-mcp"
+    license: MIT
+    language: TypeScript
+    category: finnish-services
+    scope: finnish
+    domains: [transport]
+    tags: [digitraffic, fintraffic, road, traffic, routes]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      MCP server for live Finnish road traffic. It compares the realistic routes
+      for a trip against Fintraffic Digitraffic data: traffic speeds, incidents,
+      roadworks and road weather. Works without an API key; the author marks it
+      as early-stage.
+    description_fi: >-
+      MCP-palvelin Suomen tieliikenteen reaaliaikaiseen tilanteeseen. Vertaa
+      matkan todellisia reittivaihtoehtoja Fintrafficin Digitraffic-dataan:
+      nopeudet, häiriöt, tietyöt ja tiesää. Toimii ilman API-avainta; tekijän
+      mukaan varhaisessa vaiheessa.
+
+  - id: digitraffic-mcp
+    name: digitraffic-mcp
+    kinds: [mcp]
+    author: cao-jacky
+    repo: "https://github.com/cao-jacky/digitraffic-mcp"
+    license: MIT
+    language: Python
+    category: finnish-services
+    scope: finnish
+    domains: [transport]
+    tags: [digitraffic, fintraffic, road-weather, weather-cameras]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A read-only MCP server for Fintraffic's Digitraffic open data: road
+      weather stations and forecasts, weather cameras, traffic measurement
+      stations and traffic messages. No API key needed.
+    description_fi: >-
+      Vain lukeva MCP-palvelin Fintrafficin Digitraffic-avoimeen dataan:
+      tiesääasemat ja -ennusteet, kelikamerat, liikenteen mittauspisteet ja
+      liikennetiedotteet. Ei vaadi API-avainta.
+
+  - id: finland-law-mcp-server
+    name: finland-law-mcp-server
+    kinds: [mcp]
+    author: cyanheads
+    repo: "https://github.com/cyanheads/finland-law-mcp-server"
+    license: Apache-2.0
+    language: TypeScript
+    category: finnish-services
+    scope: finnish
+    domains: [civic]
+    tags: [finlex, law, statutes, case-law]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Search and read Finnish statutes, court decisions and government
+      proposals from Finlex, resolve citations and trace amendments. Runs over
+      STDIO or Streamable HTTP.
+    description_fi: >-
+      Hae ja lue Suomen säädöksiä, oikeuskäytäntöä ja hallituksen esityksiä
+      Finlexistä, selvitä viittaukset ja seuraa muutoksia. Toimii STDIO- tai
+      Streamable HTTP -yhteydellä.
+
+  - id: fi-eli-mcp
+    name: fi-eli-mcp
+    kinds: [mcp]
+    author: matematicsolutions
+    repo: "https://github.com/matematicsolutions/fi-eli-mcp"
+    license: Apache-2.0
+    language: Python
+    category: finnish-services
+    scope: finnish
+    domains: [civic]
+    tags: [finlex, law, eli, citations]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      MCP server for the Finlex open-data API. Fetches consolidated statutes
+      with ELI identifiers and verifiable citations; installs with one uvx
+      command.
+    description_fi: >-
+      MCP-palvelin Finlexin avoimen datan rajapintaan. Hakee ajantasaiset
+      säädökset ELI-tunnisteineen ja tarkistettavine viittauksineen; asentuu
+      yhdellä uvx-komennolla.
+
+  # =========================================================================
+  # Finnish language
+  # =========================================================================
+  - id: poro-2
+    name: Poro 2
+    kinds: [model]
+    author: AMD Silo AI & TurkuNLP
+    homepage: "https://huggingface.co/LumiOpen"
+    license: Llama 3.3 Community License
+    category: finnish-language
+    scope: finnish
+    tags: [llm, finnish, lumi, llama]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Open-weight LLM family tuned for Finnish: 8B and 70B models built on
+      Llama and trained on the LUMI supercomputer, plus an 8B variant with a
+      long context window. The licence is Meta's Llama licence, not an OSI
+      one, so read the terms before commercial use.
+    description_fi: >-
+      Suomelle viritetty avoimien painojen kielimalliperhe: Llaman päälle
+      rakennetut 8B- ja 70B-mallit, jotka on koulutettu LUMI-supertietokoneella,
+      sekä pitkän kontekstin 8B-versio. Lisenssi on Metan Llama-lisenssi, ei
+      OSI-hyväksytty, joten lue ehdot ennen kaupallista käyttöä.
+
+  - id: ahma
+    name: Ahma
+    kinds: [model]
+    author: Finnish-NLP
+    homepage: "https://huggingface.co/Finnish-NLP"
+    license: Apache-2.0
+    category: finnish-language
+    scope: finnish
+    tags: [llm, finnish, small-model]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Small Finnish language models from the Finnish-NLP community: Ahma 3B
+      and 7B, and the newer Ahma 2 4B Instruct. Apache 2.0 and small enough to
+      try on your own machine.
+    description_fi: >-
+      Finnish-NLP-yhteisön pienet suomenkieliset kielimallit: Ahma 3B ja 7B
+      sekä uudempi Ahma 2 4B Instruct. Apache 2.0 -lisenssi ja niin pieniä,
+      että niitä voi kokeilla omalla koneella.
+
+  - id: finnish-modernbert
+    name: Finnish ModernBERT
+    kinds: [model]
+    author: TurkuNLP
+    homepage: "https://huggingface.co/TurkuNLP/finnish-modernbert-base"
+    license: Apache-2.0
+    category: finnish-language
+    scope: finnish
+    tags: [encoder, classification, retrieval, finnish]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Encoder models for Finnish in tiny, base and large sizes from the
+      University of Turku. A starting point for classification and retrieval
+      when a full LLM is more than the task needs.
+    description_fi: >-
+      Turun yliopiston suomen kielen enkooderimallit koossa tiny, base ja
+      large. Lähtökohta luokitteluun ja hakuun silloin, kun kokonainen
+      kielimalli on tehtävään liikaa.
+
+  - id: voikko
+    name: Voikko
+    kinds: [library]
+    author: Voikko project
+    repo: "https://github.com/voikko/corevoikko"
+    license: MPL 1.1 / GPL 2+ / LGPL 2.1+
+    language: C++
+    category: finnish-language
+    scope: finnish
+    tags: [morphology, spellcheck, hyphenation, finnish]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The long-standing open-source library for Finnish morphology, spell
+      checking and hyphenation (libvoikko with the voikko-fi language data).
+      Useful as a deterministic check next to a language model.
+    description_fi: >-
+      Pitkäikäinen avoimen lähdekoodin kirjasto suomen morfologiaan,
+      oikolukuun ja tavutukseen (libvoikko ja voikko-fi-kieliaineisto).
+      Hyödyllinen determinististä tarkistusta varten kielimallin rinnalla.
+
+  # =========================================================================
+  # Open models
+  # =========================================================================
+  - id: eurollm
+    name: EuroLLM
+    kinds: [model]
+    author: UTTER project
+    homepage: "https://huggingface.co/utter-project"
+    license: Apache-2.0
+    category: models
+    scope: global
+    tags: [llm, multilingual, european]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Multilingual LLM family built in Europe for European languages, in
+      1.7B, 9B and 22B sizes under Apache 2.0.
+    description_fi: >-
+      Euroopassa rakennettu monikielinen kielimalliperhe Euroopan kielille,
+      koot 1.7B, 9B ja 22B, Apache 2.0 -lisenssillä.
+    finnish_note: Finnish is listed among the supported languages on the model card.
+    finnish_note_fi: Suomi on mallikortin tuettujen kielten listalla.
+
+  - id: gemma
+    name: Gemma
+    kinds: [model]
+    author: Google
+    homepage: "https://huggingface.co/google/gemma-4-12B-it"
+    license: Apache-2.0
+    category: models
+    scope: global
+    tags: [llm, local, multimodal]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Google's open-weight model family. The Gemma 4 generation runs from
+      small edge models to a 31B model and is released under Apache 2.0.
+    description_fi: >-
+      Googlen avoimien painojen malliperhe. Gemma 4 -sukupolvi ulottuu
+      pienistä reunalaitemalleista 31B-malliin, ja se on julkaistu Apache 2.0
+      -lisenssillä.
+
+  - id: qwen
+    name: Qwen
+    kinds: [model]
+    author: Alibaba Cloud
+    homepage: "https://huggingface.co/Qwen"
+    license: Apache-2.0 (check each model)
+    category: models
+    scope: global
+    tags: [llm, multimodal, local]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A broad open-weight model family from Alibaba Cloud with frequent
+      releases; the recent models checked here are Apache 2.0 and accept
+      images as well as text.
+    description_fi: >-
+      Alibaba Cloudin laaja avoimien painojen malliperhe, josta julkaistaan
+      uusia versioita tiheään. Tässä tarkistetut tuoreet mallit ovat Apache 2.0
+      -lisensoituja ja ottavat syötteeksi tekstin lisäksi kuvia.
+
+  - id: mistral-open
+    name: Mistral open models
+    kinds: [model]
+    author: Mistral AI
+    homepage: "https://huggingface.co/mistralai"
+    license: Apache-2.0 for several models (check each model)
+    category: models
+    scope: global
+    tags: [llm, european, local]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Open-weight releases from the French lab Mistral AI, including the
+      Mistral Small and Ministral lines. Licences differ by model, so check
+      the card of the one you pick.
+    description_fi: >-
+      Ranskalaisen Mistral AI:n avoimien painojen julkaisut, muun muassa
+      Mistral Small- ja Ministral-sarjat. Lisenssi vaihtelee malleittain,
+      joten tarkista valitsemasi mallin kortti.
+
+  - id: gpt-oss
+    name: gpt-oss
+    kinds: [model]
+    author: OpenAI
+    homepage: "https://huggingface.co/openai/gpt-oss-20b"
+    license: Apache-2.0
+    category: models
+    scope: global
+    tags: [llm, reasoning, local]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      OpenAI's open-weight model line under Apache 2.0. The 20B model is the
+      one sized for local use.
+    description_fi: >-
+      OpenAI:n avoimien painojen mallisarja Apache 2.0 -lisenssillä. 20B-malli
+      on mitoitettu paikalliseen käyttöön.
+
+  # =========================================================================
+  # Running models
+  # =========================================================================
+  - id: llama-cpp
+    name: llama.cpp
+    kinds: [tool]
+    author: ggml-org
+    repo: "https://github.com/ggml-org/llama.cpp"
+    license: MIT
+    language: C++
+    category: runtimes
+    scope: global
+    tags: [inference, local, gguf]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      LLM inference in C/C++. The engine under many local-model tools, and the
+      most direct way to run a GGUF model on a laptop or a server.
+    description_fi: >-
+      Kielimallien inferenssi C/C++:lla. Moni paikallisten mallien työkalu
+      rakentuu tämän päälle, ja se on suorin tapa ajaa GGUF-mallia
+      kannettavalla tai palvelimella.
+
+  - id: ollama
+    name: Ollama
+    kinds: [tool]
+    author: Ollama
+    repo: "https://github.com/ollama/ollama"
+    homepage: "https://ollama.com/"
+    license: MIT
+    language: Go
+    category: runtimes
+    scope: global
+    tags: [inference, local, api]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Pulls and runs open models with one command and serves them over a
+      local API. The easiest first step into local models.
+    description_fi: >-
+      Lataa ja ajaa avoimia malleja yhdellä komennolla ja tarjoaa ne
+      paikallisen rajapinnan kautta. Helpoin ensiaskel paikallisiin malleihin.
+
+  - id: vllm
+    name: vLLM
+    kinds: [tool]
+    author: vLLM project
+    repo: "https://github.com/vllm-project/vllm"
+    license: Apache-2.0
+    language: Python
+    category: runtimes
+    scope: global
+    tags: [inference, serving, gpu]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      High-throughput, memory-efficient inference and serving engine for
+      LLMs. The usual choice when a model has to serve many users from GPUs
+      you control.
+    description_fi: >-
+      Suuren läpimenon ja muistitehokas inferenssi- ja tarjoilumoottori
+      kielimalleille. Tavallinen valinta, kun mallin pitää palvella monta
+      käyttäjää omilta GPU-palvelimilta.
+
+  - id: mlx-lm
+    name: MLX LM
+    kinds: [tool]
+    author: Apple (ml-explore)
+    repo: "https://github.com/ml-explore/mlx-lm"
+    license: MIT
+    language: Python
+    category: runtimes
+    scope: global
+    tags: [inference, local, apple-silicon]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Runs and fine-tunes LLMs with Apple's MLX framework. Worth a look if
+      your development machine is an Apple silicon Mac.
+    description_fi: >-
+      Ajaa ja hienosäätää kielimalleja Applen MLX-kehyksellä. Kannattaa
+      katsoa, jos kehityskoneesi on Apple silicon -Mac.
+
+  - id: localai
+    name: LocalAI
+    kinds: [tool]
+    author: mudler
+    repo: "https://github.com/mudler/LocalAI"
+    license: MIT
+    language: Go
+    category: runtimes
+    scope: global
+    tags: [inference, self-hosted, api]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A self-hosted engine that runs language, vision, voice and image models
+      on your own hardware, with no GPU required.
+    description_fi: >-
+      Itse ylläpidettävä moottori, joka ajaa kieli-, näkö-, ääni- ja
+      kuvamalleja omalla laitteistolla ilman pakollista GPU:ta.
+
+  - id: litellm
+    name: LiteLLM
+    kinds: [tool]
+    author: BerriAI
+    repo: "https://github.com/BerriAI/litellm"
+    license: MIT (enterprise directory licensed separately)
+    language: Python
+    category: runtimes
+    scope: global
+    tags: [gateway, proxy, cost-tracking]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An AI gateway and SDK that calls 100+ model APIs in one format, with
+      cost tracking and guardrails. Lets you swap a hosted model for a local
+      one without touching agent code.
+    description_fi: >-
+      Tekoäly-yhdyskäytävä ja SDK, joka kutsuu yli sataa mallirajapintaa
+      yhdellä muodolla ja seuraa kustannuksia. Hostatun mallin voi vaihtaa
+      paikalliseen koskematta agentin koodiin.
+
+  # =========================================================================
+  # Agent frameworks
+  # =========================================================================
+  - id: langgraph
+    name: LangGraph
+    kinds: [framework]
+    author: LangChain
+    repo: "https://github.com/langchain-ai/langgraph"
+    license: MIT
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [orchestration, state, graph]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Builds agents as graphs with explicit state, checkpoints and
+      human-in-the-loop steps. Suits long-running workflows that have to
+      survive a restart.
+    description_fi: >-
+      Rakentaa agentit graafeina, joissa on eksplisiittinen tila,
+      tarkistuspisteet ja ihmisen hyväksyntävaiheet. Sopii pitkäkestoisiin
+      työnkulkuihin, joiden pitää selvitä uudelleenkäynnistyksestä.
+
+  - id: pydantic-ai
+    name: Pydantic AI
+    kinds: [framework]
+    author: Pydantic
+    repo: "https://github.com/pydantic/pydantic-ai"
+    license: MIT
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [typed, python, structured-output]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A typed Python agent framework from the Pydantic team. Tool arguments
+      and model outputs are validated end to end, which keeps agent code
+      testable.
+    description_fi: >-
+      Pydantic-tiimin tyypitetty Python-agenttikehys. Työkalujen argumentit
+      ja mallin tulosteet validoidaan päästä päähän, mikä pitää agenttikoodin
+      testattavana.
+
+  - id: openai-agents-sdk
+    name: OpenAI Agents SDK
+    kinds: [framework]
+    author: OpenAI
+    repo: "https://github.com/openai/openai-agents-python"
+    license: MIT
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [multi-agent, handoffs, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A lightweight framework for multi-agent workflows: agents, tools,
+      handoffs and tracing in a small API.
+    description_fi: >-
+      Kevyt kehys moniagenttisiin työnkulkuihin: agentit, työkalut, tehtävän
+      siirrot agentilta toiselle ja jäljitys pienessä rajapinnassa.
+
+  - id: google-adk
+    name: Agent Development Kit (ADK)
+    kinds: [framework]
+    author: Google
+    repo: "https://github.com/google/adk-python"
+    license: Apache-2.0
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [multi-agent, evaluation, deployment]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Google's code-first Python toolkit for building, evaluating and
+      deploying agents.
+    description_fi: >-
+      Googlen koodilähtöinen Python-työkalupakki agenttien rakentamiseen,
+      evaluointiin ja käyttöönottoon.
+
+  - id: microsoft-agent-framework
+    name: Microsoft Agent Framework
+    kinds: [framework]
+    author: Microsoft
+    repo: "https://github.com/microsoft/agent-framework"
+    license: MIT
+    language: Python, .NET
+    category: frameworks
+    scope: global
+    tags: [multi-agent, workflows, dotnet]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Framework for building, orchestrating and deploying agents and
+      multi-agent workflows in Python and .NET. The natural pick for teams
+      already on the Microsoft stack.
+    description_fi: >-
+      Kehys agenttien ja moniagenttisten työnkulkujen rakentamiseen,
+      orkestrointiin ja käyttöönottoon Pythonilla ja .NETillä. Luonteva
+      valinta tiimille, joka on jo Microsoftin ympäristössä.
+
+  - id: smolagents
+    name: smolagents
+    kinds: [framework]
+    author: Hugging Face
+    repo: "https://github.com/huggingface/smolagents"
+    license: Apache-2.0
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [code-agents, minimal, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A barebones library for agents that write and run code as their
+      actions. Small enough to read in one sitting.
+    description_fi: >-
+      Pelkistetty kirjasto agenteille, jotka kirjoittavat ja ajavat koodia
+      toimintoinaan. Niin pieni, että sen lukee yhdeltä istumalta.
+
+  - id: claude-agent-sdk
+    name: Claude Agent SDK
+    kinds: [framework]
+    author: Anthropic
+    repo: "https://github.com/anthropics/claude-agent-sdk-python"
+    license: MIT
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [agent-loop, tools, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Anthropic's Python SDK for building agents on the same agent loop,
+      tools and permission model that Claude Code uses.
+    description_fi: >-
+      Anthropicin Python-SDK agenttien rakentamiseen samalla
+      agenttisilmukalla, työkaluilla ja käyttöoikeusmallilla, joita Claude
+      Code käyttää.
+
+  - id: dspy
+    name: DSPy
+    kinds: [framework]
+    author: Stanford NLP
+    repo: "https://github.com/stanfordnlp/dspy"
+    license: MIT
+    language: Python
+    category: frameworks
+    scope: global
+    tags: [prompt-optimization, pipelines, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Programs language models with typed modules instead of hand-written
+      prompts, then optimises the prompts against your own metric.
+    description_fi: >-
+      Ohjelmoi kielimalleja tyypitetyillä moduuleilla käsin kirjoitettujen
+      kehotteiden sijaan ja optimoi kehotteet omaa mittariasi vasten.
+
+  # =========================================================================
+  # MCP & skills
+  # =========================================================================
+  - id: mcp-servers
+    name: MCP reference servers
+    kinds: [mcp]
+    author: Model Context Protocol
+    repo: "https://github.com/modelcontextprotocol/servers"
+    license: Apache-2.0 / MIT (project in licence transition)
+    language: TypeScript
+    category: mcp-skills
+    scope: global
+    tags: [mcp, reference, servers]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The reference servers maintained by the MCP project. Read them first to
+      see how a well-behaved server is put together.
+    description_fi: >-
+      MCP-projektin ylläpitämät referenssipalvelimet. Lue nämä ensin, kun
+      haluat nähdä, miten hyvin käyttäytyvä palvelin rakennetaan.
+
+  - id: mcp-python-sdk
+    name: MCP Python SDK
+    kinds: [library]
+    author: Model Context Protocol
+    repo: "https://github.com/modelcontextprotocol/python-sdk"
+    license: MIT
+    language: Python
+    category: mcp-skills
+    scope: global
+    tags: [mcp, sdk, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The official Python SDK for MCP servers and clients. Version 2 renamed
+      parts of the API, so pin the major version you build against.
+    description_fi: >-
+      Virallinen Python-SDK MCP-palvelimille ja -asiakkaille. Versio 2 nimesi
+      osan rajapinnasta uudelleen, joten kiinnitä pääversio, jota vasten
+      rakennat.
+
+  - id: fastmcp
+    name: FastMCP
+    kinds: [library]
+    author: Prefect
+    repo: "https://github.com/PrefectHQ/fastmcp"
+    license: Apache-2.0
+    language: Python
+    category: mcp-skills
+    scope: global
+    tags: [mcp, sdk, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A fast, Pythonic way to build MCP servers and clients, with more
+      batteries included than the official SDK.
+    description_fi: >-
+      Nopea ja pythonmainen tapa rakentaa MCP-palvelimia ja -asiakkaita.
+      Mukana on enemmän valmista kuin virallisessa SDK:ssa.
+
+  - id: mcp-registry
+    name: MCP Registry
+    kinds: [tool]
+    author: Model Context Protocol
+    repo: "https://github.com/modelcontextprotocol/registry"
+    license: Apache-2.0 / MIT (project in licence transition)
+    language: Go
+    category: mcp-skills
+    scope: global
+    tags: [mcp, registry, discovery]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The community-driven registry service for MCP servers. Publish your
+      server here so clients and other directories can find it.
+    description_fi: >-
+      Yhteisövetoinen rekisteripalvelu MCP-palvelimille. Julkaise
+      palvelimesi täällä, niin asiakasohjelmat ja muut hakemistot löytävät
+      sen.
+
+  - id: mcp-inspector
+    name: MCP Inspector
+    kinds: [tool]
+    author: Model Context Protocol
+    repo: "https://github.com/modelcontextprotocol/inspector"
+    license: Apache-2.0 / MIT (project in licence transition)
+    language: TypeScript
+    category: mcp-skills
+    scope: global
+    tags: [mcp, testing, debugging]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Testing and debugging tool for MCP servers: call tools by hand and see
+      exactly what the server returns before an agent does.
+    description_fi: >-
+      Testaus- ja vianetsintätyökalu MCP-palvelimille: kutsu työkaluja käsin
+      ja katso tarkalleen, mitä palvelin palauttaa, ennen kuin agentti tekee
+      saman.
+
+  - id: github-mcp-server
+    name: GitHub MCP Server
+    kinds: [mcp]
+    author: GitHub
+    repo: "https://github.com/github/github-mcp-server"
+    license: MIT
+    language: Go
+    category: mcp-skills
+    scope: global
+    tags: [mcp, github, issues, pull-requests]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      GitHub's official MCP server: repositories, issues, pull requests and
+      code-scanning alerts as agent tools.
+    description_fi: >-
+      GitHubin virallinen MCP-palvelin: repositoriot, issuet, pull requestit
+      ja koodiskannauksen hälytykset agentin työkaluina.
+
+  - id: context7
+    name: Context7
+    kinds: [mcp]
+    author: Upstash
+    repo: "https://github.com/upstash/context7"
+    license: MIT
+    language: TypeScript
+    category: mcp-skills
+    scope: global
+    tags: [mcp, documentation, coding]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Serves up-to-date library documentation to coding agents, which cuts
+      down on answers written against an old version of an API.
+    description_fi: >-
+      Tarjoaa koodausagenteille kirjastojen ajantasaisen dokumentaation.
+      Vähentää vastauksia, jotka on kirjoitettu rajapinnan vanhaa versiota
+      vasten.
+
+  - id: agent-skills-spec
+    name: Agent Skills specification
+    kinds: [spec]
+    author: Agent Skills
+    repo: "https://github.com/agentskills/agentskills"
+    homepage: "https://agentskills.io/"
+    license: Apache-2.0
+    category: mcp-skills
+    scope: global
+    tags: [skills, specification, skill-md]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The specification and documentation for Agent Skills, the SKILL.md
+      folder format this repository's own skills follow.
+    description_fi: >-
+      Agent Skills -muodon määrittely ja dokumentaatio. Tämän repon omat
+      taidot noudattavat samaa SKILL.md-kansiomuotoa.
+
+  - id: anthropic-skills
+    name: Anthropic skills
+    kinds: [skill]
+    author: Anthropic
+    repo: "https://github.com/anthropics/skills"
+    license: Apache-2.0 for many skills (see repository)
+    language: Python
+    category: mcp-skills
+    scope: global
+    tags: [skills, examples, documents]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Anthropic's public skills repository. Good working examples of how to
+      structure a skill, including the document-creation skills behind
+      Claude's file features.
+    description_fi: >-
+      Anthropicin julkinen taitorepositorio. Hyviä toimivia esimerkkejä
+      taidon rakenteesta, mukana myös Clauden tiedosto-ominaisuuksien
+      taustalla olevat dokumenttitaidot.
+
+  - id: skills-cli
+    name: skills CLI
+    kinds: [tool]
+    author: Vercel Labs
+    repo: "https://github.com/vercel-labs/skills"
+    license: MIT
+    language: TypeScript
+    category: mcp-skills
+    scope: global
+    tags: [skills, installer, npx]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The npx skills installer. One command adds a skill from any GitHub
+      repository to your agent; this repository's skills install with it.
+    description_fi: >-
+      npx skills -asennustyökalu. Yksi komento lisää taidon mistä tahansa
+      GitHub-reposta omaan agenttiisi; tämän repon taidot asentuvat sillä.
+
+  - id: a2a
+    name: Agent2Agent (A2A) protocol
+    kinds: [spec]
+    author: A2A project
+    repo: "https://github.com/a2aproject/A2A"
+    license: Apache-2.0
+    category: mcp-skills
+    scope: global
+    tags: [protocol, multi-agent, interoperability]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An open protocol for communication between agents built by different
+      teams on different stacks. MCP connects an agent to tools; A2A connects
+      agents to each other.
+    description_fi: >-
+      Avoin protokolla eri tiimien ja eri alustoilla rakennettujen agenttien
+      väliseen viestintään. MCP kytkee agentin työkaluihin, A2A agentit
+      toisiinsa.
+
+  # =========================================================================
+  # Ready-made agents
+  # =========================================================================
+  - id: opencode
+    name: OpenCode
+    kinds: [agent]
+    author: Anomaly
+    repo: "https://github.com/anomalyco/opencode"
+    license: MIT
+    category: agents
+    scope: global
+    tags: [coding-agent, terminal, any-model]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An open-source coding agent for the terminal that works with hosted and
+      local models alike.
+    description_fi: >-
+      Avoimen lähdekoodin koodausagentti terminaaliin. Toimii sekä
+      hostattujen että paikallisten mallien kanssa.
+
+  - id: cline
+    name: Cline
+    kinds: [agent]
+    author: Cline
+    repo: "https://github.com/cline/cline"
+    license: Apache-2.0
+    category: agents
+    scope: global
+    tags: [coding-agent, ide, cli]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An autonomous coding agent available as an IDE extension, a CLI and an
+      SDK.
+    description_fi: >-
+      Autonominen koodausagentti, jota voi käyttää IDE-laajennuksena,
+      komentorivityökaluna ja SDK:na.
+
+  - id: goose
+    name: goose
+    kinds: [agent]
+    author: Agentic AI Foundation (originally Block)
+    repo: "https://github.com/aaif-goose/goose"
+    license: Apache-2.0
+    language: Rust
+    category: agents
+    scope: global
+    tags: [agent, extensible, mcp, any-model]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An extensible open-source agent that installs, runs, edits and tests
+      with any LLM, and takes its extensions as MCP servers.
+    description_fi: >-
+      Laajennettava avoimen lähdekoodin agentti, joka asentaa, ajaa, muokkaa
+      ja testaa millä tahansa kielimallilla. Laajennukset ovat
+      MCP-palvelimia.
+
+  - id: openhands
+    name: OpenHands
+    kinds: [agent]
+    author: OpenHands
+    repo: "https://github.com/OpenHands/OpenHands"
+    license: MIT
+    category: agents
+    scope: global
+    tags: [coding-agent, autonomous, sandbox]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An open platform for AI-driven software development: agents that work
+      through coding tasks on their own in a sandbox.
+    description_fi: >-
+      Avoin alusta tekoälyvetoiseen ohjelmistokehitykseen: agentit, jotka
+      tekevät koodaustehtäviä itsenäisesti hiekkalaatikossa.
+
+  - id: codex-cli
+    name: Codex CLI
+    kinds: [agent]
+    author: OpenAI
+    repo: "https://github.com/openai/codex"
+    license: Apache-2.0
+    category: agents
+    scope: global
+    tags: [coding-agent, terminal]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      OpenAI's coding agent for the terminal, open source under Apache 2.0.
+    description_fi: >-
+      OpenAI:n koodausagentti terminaaliin, avointa lähdekoodia Apache 2.0
+      -lisenssillä.
+
+  - id: gemini-cli
+    name: Gemini CLI
+    kinds: [agent]
+    author: Google
+    repo: "https://github.com/google-gemini/gemini-cli"
+    license: Apache-2.0
+    category: agents
+    scope: global
+    tags: [coding-agent, terminal]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Google's open-source terminal agent for Gemini models.
+    description_fi: >-
+      Googlen avoimen lähdekoodin terminaaliagentti Gemini-malleille.
+
+  - id: pi
+    name: pi
+    kinds: [agent, library]
+    author: Earendil Works
+    repo: "https://github.com/earendil-works/pi"
+    license: MIT
+    language: TypeScript
+    category: agents
+    scope: global
+    tags: [coding-agent, toolkit, tui]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An agent toolkit with a unified LLM API, an agent loop, a terminal UI
+      and a coding-agent CLI. Small and readable, so it is a good base for
+      building your own.
+    description_fi: >-
+      Agenttityökalupakki: yhtenäinen kielimallirajapinta, agenttisilmukka,
+      terminaalikäyttöliittymä ja koodausagentin CLI. Pieni ja luettava,
+      joten hyvä pohja oman rakentamiseen.
+
+  - id: openclaw
+    name: OpenClaw
+    kinds: [agent]
+    author: OpenClaw
+    repo: "https://github.com/openclaw/openclaw"
+    license: MIT
+    category: agents
+    scope: global
+    tags: [personal-assistant, messaging, self-hosted]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A self-hosted personal agent that runs on your own machine and takes
+      requests from chat apps. It acts with your permissions, so decide what
+      it may touch before you connect it.
+    description_fi: >-
+      Itse ylläpidettävä henkilökohtainen agentti, joka pyörii omalla
+      koneellasi ja ottaa pyyntöjä viestisovelluksista. Se toimii sinun
+      oikeuksillasi, joten päätä ennen kytkemistä, mihin se saa koskea.
+
+  # =========================================================================
+  # Browser & automation
+  # =========================================================================
+  - id: playwright-mcp
+    name: Playwright MCP
+    kinds: [mcp]
+    author: Microsoft
+    repo: "https://github.com/microsoft/playwright-mcp"
+    license: Apache-2.0
+    language: TypeScript
+    category: automation
+    scope: global
+    tags: [browser, mcp, testing]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Microsoft's MCP server for Playwright. The agent drives a real browser
+      through the page's accessibility tree instead of screenshots.
+    description_fi: >-
+      Microsoftin MCP-palvelin Playwrightille. Agentti ohjaa oikeaa selainta
+      sivun saavutettavuuspuun kautta kuvakaappausten sijaan.
+
+  - id: chrome-devtools-mcp
+    name: Chrome DevTools MCP
+    kinds: [mcp]
+    author: Chrome DevTools
+    repo: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+    license: Apache-2.0
+    language: TypeScript
+    category: automation
+    scope: global
+    tags: [browser, mcp, debugging, performance]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Chrome DevTools for coding agents: console messages, network requests
+      and performance traces from a live Chrome.
+    description_fi: >-
+      Chromen kehittäjätyökalut koodausagenteille: konsoliviestit,
+      verkkopyynnöt ja suorituskykyjäljet käynnissä olevasta Chromesta.
+
+  - id: browser-use
+    name: Browser Use
+    kinds: [library]
+    author: Browser Use
+    repo: "https://github.com/browser-use/browser-use"
+    license: MIT
+    language: Python
+    category: automation
+    scope: global
+    tags: [browser, agent, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A Python library that lets an LLM agent operate a browser to complete a
+      task described in plain language.
+    description_fi: >-
+      Python-kirjasto, jolla kielimalliagentti käyttää selainta ja hoitaa
+      tavallisella kielellä kuvatun tehtävän.
+
+  - id: stagehand
+    name: Stagehand
+    kinds: [library]
+    author: Browserbase
+    repo: "https://github.com/browserbase/stagehand"
+    license: MIT
+    language: TypeScript
+    category: automation
+    scope: global
+    tags: [browser, extraction, typescript]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An SDK for extracting data from and interacting with websites that
+      mixes natural-language steps with ordinary code.
+    description_fi: >-
+      SDK verkkosivujen datan poimintaan ja käyttöön. Yhdistää
+      luonnollisella kielellä kuvatut vaiheet ja tavallisen koodin.
+
+  - id: page-agent
+    name: Page Agent
+    kinds: [library]
+    author: Alibaba
+    repo: "https://github.com/alibaba/page-agent"
+    license: MIT
+    language: TypeScript
+    category: automation
+    scope: global
+    tags: [browser, in-page, javascript]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A JavaScript GUI agent that lives inside the web page itself and
+      controls the interface from natural-language instructions.
+    description_fi: >-
+      JavaScript-käyttöliittymäagentti, joka elää itse verkkosivun sisällä
+      ja ohjaa käyttöliittymää luonnollisen kielen ohjeilla.
+
+  - id: vibium
+    name: Vibium
+    kinds: [tool]
+    author: Vibium
+    repo: "https://github.com/VibiumDev/vibium"
+    license: Apache-2.0
+    category: automation
+    scope: global
+    tags: [browser, verification, coding-agents]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Browser automation built as a verification layer for coding agents, so
+      an agent can check its own work in a real browser.
+    description_fi: >-
+      Selainautomaatio, joka on rakennettu koodausagenttien
+      varmennuskerrokseksi: agentti voi tarkistaa oman työnsä oikeassa
+      selaimessa.
+
+  - id: cua
+    name: Cua
+    kinds: [library]
+    author: Cua
+    repo: "https://github.com/trycua/cua"
+    license: MIT
+    category: automation
+    scope: global
+    tags: [computer-use, desktop, sandbox]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Open-source drivers, sandboxes and benchmarks for computer-use agents
+      that operate a whole desktop across operating systems.
+    description_fi: >-
+      Avoimen lähdekoodin ajurit, hiekkalaatikot ja vertailut
+      tietokonetta käyttäville agenteille, jotka ohjaavat koko työpöytää eri
+      käyttöjärjestelmissä.
+
+  - id: robot-framework
+    name: Robot Framework
+    kinds: [framework]
+    author: Robot Framework Foundation
+    repo: "https://github.com/robotframework/robotframework"
+    homepage: "https://robotframework.org/"
+    license: Apache-2.0
+    language: Python
+    category: automation
+    scope: global
+    tags: [automation, testing, rpa, keywords]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A generic, keyword-driven automation framework for acceptance testing
+      and RPA. Deterministic scripts make a dependable counterpart to an
+      agent, which can write them once and rerun them cheaply.
+    description_fi: >-
+      Yleiskäyttöinen avainsanapohjainen automaatiokehys
+      hyväksymistestaukseen ja ohjelmistorobotiikkaan. Deterministiset
+      skriptit ovat luotettava pari agentille, joka voi kirjoittaa ne kerran
+      ja ajaa uudelleen edullisesti.
+    finnish_note: Born in Finland, and the community here is large.
+    finnish_note_fi: Syntynyt Suomessa, ja yhteisö täällä on suuri.
+
+  - id: rpa-framework
+    name: RPA Framework
+    kinds: [library]
+    author: Robocorp
+    repo: "https://github.com/robocorp/rpaframework"
+    license: Apache-2.0
+    language: Python
+    category: automation
+    scope: global
+    tags: [rpa, automation, python, robot-framework]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Open-source libraries for robotic process automation, usable from both
+      Robot Framework and Python: browsers, desktop apps, email, Excel, PDF
+      and more.
+    description_fi: >-
+      Avoimen lähdekoodin kirjastot ohjelmistorobotiikkaan sekä Robot
+      Frameworkista että Pythonista käytettäviksi: selaimet,
+      työpöytäsovellukset, sähköposti, Excel, PDF ja muuta.
+
+  # =========================================================================
+  # Documents, search & memory
+  # =========================================================================
+  - id: docling
+    name: Docling
+    kinds: [library]
+    author: Docling project
+    repo: "https://github.com/docling-project/docling"
+    license: MIT
+    language: Python
+    category: knowledge
+    scope: global
+    tags: [documents, pdf, parsing]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Converts PDFs and office documents into structured output that keeps
+      layout, tables and reading order. A strong first step for any document
+      pipeline.
+    description_fi: >-
+      Muuntaa PDF:t ja toimistodokumentit rakenteiseksi tulosteeksi, jossa
+      asettelu, taulukot ja lukujärjestys säilyvät. Vahva ensimmäinen vaihe
+      mihin tahansa dokumenttiputkeen.
+
+  - id: markitdown
+    name: MarkItDown
+    kinds: [tool]
+    author: Microsoft
+    repo: "https://github.com/microsoft/markitdown"
+    license: MIT
+    language: Python
+    category: knowledge
+    scope: global
+    tags: [documents, markdown, conversion]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A Python tool that converts files and office documents to Markdown.
+      Lighter than a full parser when you only need text a model can read.
+    description_fi: >-
+      Python-työkalu, joka muuntaa tiedostot ja toimistodokumentit
+      Markdowniksi. Täyttä jäsennintä kevyempi, kun tarvitset vain tekstiä,
+      jonka malli osaa lukea.
+
+  - id: tesseract
+    name: Tesseract OCR
+    kinds: [tool]
+    author: Tesseract OCR
+    repo: "https://github.com/tesseract-ocr/tesseract"
+    license: Apache-2.0
+    language: C++
+    category: knowledge
+    scope: global
+    tags: [ocr, scanned-documents]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      The classic open-source OCR engine. It runs anywhere, needs no GPU and
+      is easy to audit.
+    description_fi: >-
+      Klassinen avoimen lähdekoodin tekstintunnistusmoottori. Toimii missä
+      tahansa, ei tarvitse GPU:ta ja on helppo auditoida.
+    finnish_note: Trained Finnish language data (fin) is available in tessdata.
+    finnish_note_fi: Suomen kielen opetettu kieliaineisto (fin) löytyy tessdatasta.
+
+  - id: qdrant
+    name: Qdrant
+    kinds: [tool]
+    author: Qdrant
+    repo: "https://github.com/qdrant/qdrant"
+    license: Apache-2.0
+    language: Rust
+    category: knowledge
+    scope: global
+    tags: [vector-database, search, self-hosted]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A vector database and search engine you can self-host. A sensible
+      default when retrieval grows beyond a single machine.
+    description_fi: >-
+      Vektoritietokanta ja hakumoottori, jonka voi ylläpitää itse. Järkevä
+      oletus, kun haku kasvaa yhtä konetta suuremmaksi.
+
+  - id: pgvector
+    name: pgvector
+    kinds: [tool]
+    author: pgvector
+    repo: "https://github.com/pgvector/pgvector"
+    license: PostgreSQL License
+    language: C
+    category: knowledge
+    scope: global
+    tags: [vector-search, postgres]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Vector similarity search inside Postgres. If your data already lives in
+      Postgres, start here before adding another database.
+    description_fi: >-
+      Vektorihaku Postgresin sisällä. Jos datasi on jo Postgresissa, aloita
+      tästä ennen kuin lisäät uuden tietokannan.
+
+  - id: lancedb
+    name: LanceDB
+    kinds: [library]
+    author: LanceDB
+    repo: "https://github.com/lancedb/lancedb"
+    license: Apache-2.0
+    category: knowledge
+    scope: global
+    tags: [vector-search, embedded, multimodal]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An embedded retrieval library that runs inside your application with no
+      server to operate. Handy for local agents and prototypes.
+    description_fi: >-
+      Upotettava hakukirjasto, joka toimii sovelluksen sisällä ilman
+      ylläpidettävää palvelinta. Kätevä paikallisiin agentteihin ja
+      prototyyppeihin.
+
+  - id: bge-m3
+    name: BGE-M3
+    kinds: [model]
+    author: BAAI
+    homepage: "https://huggingface.co/BAAI/bge-m3"
+    license: MIT
+    category: knowledge
+    scope: global
+    tags: [embeddings, multilingual, retrieval]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A widely used multilingual embedding model for retrieval, released
+      under MIT. Test it on your own Finnish material before you commit to
+      it.
+    description_fi: >-
+      Laajasti käytetty monikielinen upotusmalli hakuun, MIT-lisenssillä.
+      Testaa se omalla suomenkielisellä aineistollasi ennen kuin sitoudut
+      siihen.
+
+  - id: multilingual-e5
+    name: Multilingual E5
+    kinds: [model]
+    author: intfloat
+    homepage: "https://huggingface.co/intfloat/multilingual-e5-large"
+    license: MIT
+    category: knowledge
+    scope: global
+    tags: [embeddings, multilingual, retrieval]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A multilingual text-embedding model under MIT covering about a hundred
+      languages.
+    description_fi: >-
+      Monikielinen tekstin upotusmalli MIT-lisenssillä, kattaa noin sata
+      kieltä.
+    finnish_note: Finnish is in the model card's language list.
+    finnish_note_fi: Suomi on mallikortin kielilistalla.
+
+  - id: graphiti
+    name: Graphiti
+    kinds: [library]
+    author: Zep
+    repo: "https://github.com/getzep/graphiti"
+    license: Apache-2.0
+    language: Python
+    category: knowledge
+    scope: global
+    tags: [memory, knowledge-graph, agents]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Builds a knowledge graph that updates in real time as an agent learns
+      new facts. One way to give an agent memory that lasts beyond a single
+      conversation.
+    description_fi: >-
+      Rakentaa tietograafin, joka päivittyy reaaliajassa, kun agentti oppii
+      uusia faktoja. Yksi tapa antaa agentille muisti, joka kestää yhtä
+      keskustelua pidempään.
+
+  # =========================================================================
+  # Speech & voice
+  # =========================================================================
+  - id: whisper
+    name: Whisper
+    kinds: [model]
+    author: OpenAI
+    repo: "https://github.com/openai/whisper"
+    license: MIT
+    language: Python
+    category: speech
+    scope: global
+    tags: [speech-recognition, multilingual]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      OpenAI's open speech-recognition model, the baseline most other speech
+      tools build on or compare against.
+    description_fi: >-
+      OpenAI:n avoin puheentunnistusmalli. Useimmat muut puhetyökalut
+      rakentuvat sen päälle tai vertaavat itseään siihen.
+    finnish_note: Finnish is one of the supported languages.
+    finnish_note_fi: Suomi on yksi tuetuista kielistä.
+
+  - id: faster-whisper
+    name: faster-whisper
+    kinds: [library]
+    author: SYSTRAN
+    repo: "https://github.com/SYSTRAN/faster-whisper"
+    license: MIT
+    language: Python
+    category: speech
+    scope: global
+    tags: [speech-recognition, ctranslate2, performance]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A reimplementation of Whisper transcription on CTranslate2. Runs the
+      same models faster and with less memory.
+    description_fi: >-
+      Whisper-litteroinnin uudelleentoteutus CTranslate2:n päälle. Ajaa samat
+      mallit nopeammin ja pienemmällä muistilla.
+
+  - id: whisper-cpp
+    name: whisper.cpp
+    kinds: [tool]
+    author: ggml-org
+    repo: "https://github.com/ggml-org/whisper.cpp"
+    license: MIT
+    language: C++
+    category: speech
+    scope: global
+    tags: [speech-recognition, local, edge]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A C/C++ port of Whisper for running speech recognition on laptops,
+      phones and small devices without Python.
+    description_fi: >-
+      Whisperin C/C++-versio puheentunnistuksen ajamiseen kannettavilla,
+      puhelimilla ja pienillä laitteilla ilman Pythonia.
+
+  - id: parakeet-tdt-v3
+    name: Parakeet TDT 0.6B v3
+    kinds: [model]
+    author: NVIDIA
+    homepage: "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+    license: CC-BY-4.0
+    category: speech
+    scope: global
+    tags: [speech-recognition, multilingual, european]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A compact speech-recognition model from NVIDIA covering 25 European
+      languages.
+    description_fi: >-
+      NVIDIAn kompakti puheentunnistusmalli, joka kattaa 25 eurooppalaista
+      kieltä.
+    finnish_note: Finnish is one of the 25 languages.
+    finnish_note_fi: Suomi on yksi 25 kielestä.
+
+  - id: piper
+    name: Piper
+    kinds: [tool]
+    author: Open Home Foundation
+    repo: "https://github.com/OHF-Voice/piper1-gpl"
+    license: GPL-3.0
+    category: speech
+    scope: global
+    tags: [text-to-speech, local, offline]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A fast neural text-to-speech engine that runs fully offline. This is
+      the maintained GPL-3.0 successor of the archived rhasspy/piper
+      repository.
+    description_fi: >-
+      Nopea neuroverkkopohjainen puhesynteesimoottori, joka toimii täysin
+      ilman verkkoyhteyttä. Tämä on arkistoidun rhasspy/piper-repon
+      ylläpidetty GPL-3.0-seuraaja.
+    finnish_note: A Finnish voice (fi_FI, harri) is published in piper-voices.
+    finnish_note_fi: Suomenkielinen ääni (fi_FI, harri) on julkaistu piper-voices-kokoelmassa.
+
+  - id: pipecat
+    name: Pipecat
+    kinds: [framework]
+    author: Daily
+    repo: "https://github.com/pipecat-ai/pipecat"
+    license: BSD-2-Clause
+    language: Python
+    category: speech
+    scope: global
+    tags: [voice-agents, realtime, pipelines]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An open-source framework for voice agents and realtime multimodal
+      apps. It wires speech recognition, a model and speech synthesis into
+      one low-latency pipeline.
+    description_fi: >-
+      Avoimen lähdekoodin kehys ääniagenteille ja reaaliaikaisille
+      multimodaalisille sovelluksille. Kytkee puheentunnistuksen, mallin ja
+      puhesynteesin yhdeksi pieniviiveiseksi putkeksi.
+
+  - id: livekit-agents
+    name: LiveKit Agents
+    kinds: [framework]
+    author: LiveKit
+    repo: "https://github.com/livekit/agents"
+    license: Apache-2.0
+    language: Python
+    category: speech
+    scope: global
+    tags: [voice-agents, realtime, webrtc]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A framework for realtime voice agents built on LiveKit's WebRTC stack.
+    description_fi: >-
+      Kehys reaaliaikaisille ääniagenteille LiveKitin WebRTC-pinon päällä.
+
+  - id: whisper-large-finnish-v3
+    name: Whisper Large Finnish v3
+    kinds: [model]
+    author: Finnish-NLP
+    homepage: "https://huggingface.co/Finnish-NLP/whisper-large-finnish-v3"
+    license: Apache-2.0
+    category: speech
+    scope: finnish
+    tags: [speech-recognition, finnish, fine-tune]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Whisper large v3 fine-tuned for Finnish speech recognition by the
+      Finnish-NLP community. Last updated in 2024, so compare it with the
+      current base model on your own audio.
+    description_fi: >-
+      Finnish-NLP-yhteisön suomen puheentunnistukseen hienosäätämä Whisper
+      large v3. Päivitetty viimeksi 2024, joten vertaa sitä nykyiseen
+      perusmalliin omalla äänitteelläsi.
+
+  - id: chatterbox-finnish
+    name: Chatterbox Finnish
+    kinds: [model]
+    author: Finnish-NLP
+    homepage: "https://huggingface.co/Finnish-NLP/Chatterbox-Finnish"
+    license: MIT
+    category: speech
+    scope: finnish
+    tags: [text-to-speech, finnish, fine-tune]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A Finnish fine-tune of Resemble AI's Chatterbox text-to-speech model,
+      under MIT.
+    description_fi: >-
+      Resemble AI:n Chatterbox-puhesynteesimallin suomenkielinen hienosäätö,
+      MIT-lisenssillä.
+
+  # =========================================================================
+  # Evals & observability
+  # =========================================================================
+  - id: opik
+    name: Opik
+    kinds: [tool]
+    author: Comet
+    repo: "https://github.com/comet-ml/opik"
+    license: Apache-2.0
+    category: evals
+    scope: global
+    tags: [tracing, evaluation, monitoring]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Tracing, automated evaluations and monitoring for LLM applications, RAG
+      systems and agent workflows. Can be self-hosted.
+    description_fi: >-
+      Jäljitys, automaattiset evaluoinnit ja valvonta
+      kielimallisovelluksille, RAG-järjestelmille ja agenttien
+      työnkuluille. Voidaan ylläpitää itse.
+
+  - id: langfuse
+    name: Langfuse
+    kinds: [tool]
+    author: Langfuse
+    repo: "https://github.com/langfuse/langfuse"
+    license: MIT (ee directories licensed separately)
+    language: TypeScript
+    category: evals
+    scope: global
+    tags: [observability, evals, prompt-management, opentelemetry]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An open-source LLM engineering platform: agent observability, evals and
+      prompt management built on OpenTelemetry. Can be self-hosted.
+    description_fi: >-
+      Avoimen lähdekoodin alusta kielimallisovellusten kehitykseen: agenttien
+      observointi, evaluoinnit ja kehotteiden hallinta OpenTelemetryn
+      päällä. Voidaan ylläpitää itse.
+
+  - id: promptfoo
+    name: promptfoo
+    kinds: [tool]
+    author: promptfoo
+    repo: "https://github.com/promptfoo/promptfoo"
+    license: MIT
+    language: TypeScript
+    category: evals
+    scope: global
+    tags: [testing, red-teaming, ci]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Tests prompts, agents and RAG pipelines from a config file, and
+      red-teams them for vulnerabilities. Fits into CI like any other test
+      suite.
+    description_fi: >-
+      Testaa kehotteita, agentteja ja RAG-putkia konfiguraatiotiedostosta ja
+      etsii niistä haavoittuvuuksia. Sopii CI-putkeen kuten mikä tahansa
+      testisarja.
+
+  - id: inspect-ai
+    name: Inspect AI
+    kinds: [framework]
+    author: UK AI Security Institute
+    repo: "https://github.com/UKGovernmentBEIS/inspect_ai"
+    license: MIT
+    language: Python
+    category: evals
+    scope: global
+    tags: [evaluation, benchmarks, python]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A framework for large language model evaluations, built by a public
+      institute for rigorous, repeatable testing.
+    description_fi: >-
+      Kehys suurten kielimallien evaluointiin. Julkisen instituutin
+      rakentama huolellista ja toistettavaa testausta varten.
+
+  - id: deepeval
+    name: DeepEval
+    kinds: [framework]
+    author: Confident AI
+    repo: "https://github.com/confident-ai/deepeval"
+    license: Apache-2.0
+    language: Python
+    category: evals
+    scope: global
+    tags: [evaluation, testing, pytest]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      An LLM evaluation framework that reads like unit tests, with ready-made
+      metrics for answers, retrieval and agents.
+    description_fi: >-
+      Kielimallien evaluointikehys, jota käytetään kuin yksikkötestejä.
+      Valmiit mittarit vastauksille, haulle ja agenteille.
+
+  - id: euroeval
+    name: EuroEval
+    kinds: [tool]
+    author: EuroEval
+    repo: "https://github.com/EuroEval/EuroEval"
+    homepage: "https://euroeval.com/"
+    license: MIT
+    language: Python
+    category: evals
+    scope: global
+    tags: [benchmark, european-languages, leaderboard]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A benchmark for language models across European languages, with public
+      leaderboards. Use it to see how a model does in your language before
+      you pick it.
+    description_fi: >-
+      Kielimallien vertailu Euroopan kielillä julkisine tulostauluineen.
+      Katso sillä, miten malli pärjää omalla kielelläsi, ennen kuin valitset
+      sen.
+    finnish_note: Has a Finnish leaderboard.
+    finnish_note_fi: Mukana on suomen kielen tulostaulu.
+
+  # =========================================================================
+  # Sandboxes & security
+  # =========================================================================
+  - id: sandbox-runtime
+    name: Sandbox Runtime
+    kinds: [tool]
+    author: Anthropic
+    repo: "https://github.com/anthropics/sandbox-runtime"
+    license: Apache-2.0
+    language: TypeScript
+    category: safety
+    scope: global
+    tags: [sandbox, filesystem, network]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A lightweight tool that enforces filesystem and network restrictions on
+      any process at the operating-system level, without a container.
+    description_fi: >-
+      Kevyt työkalu, joka pakottaa tiedostojärjestelmä- ja verkkorajoitukset
+      mille tahansa prosessille käyttöjärjestelmätasolla ilman konttia.
+
+  - id: e2b
+    name: E2B
+    kinds: [tool]
+    author: E2B
+    repo: "https://github.com/e2b-dev/E2B"
+    license: Apache-2.0
+    category: safety
+    scope: global
+    tags: [sandbox, code-execution, cloud]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      Open-source sandboxes for running the code an agent writes in an
+      isolated environment.
+    description_fi: >-
+      Avoimen lähdekoodin hiekkalaatikot agentin kirjoittaman koodin
+      ajamiseen eristetyssä ympäristössä.
+
+  - id: opensandbox
+    name: OpenSandbox
+    kinds: [tool]
+    author: OpenSandbox
+    repo: "https://github.com/opensandbox-group/OpenSandbox"
+    license: Apache-2.0
+    language: Go
+    category: safety
+    scope: global
+    tags: [sandbox, runtime, self-hosted]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A sandbox runtime for AI agents that you host yourself, useful when
+      agent code must stay on your own infrastructure.
+    description_fi: >-
+      Itse ylläpidettävä hiekkalaatikkoajoympäristö tekoälyagenteille.
+      Hyödyllinen, kun agentin koodin pitää pysyä omassa infrastruktuurissa.
+
+  - id: garak
+    name: garak
+    kinds: [tool]
+    author: NVIDIA
+    repo: "https://github.com/NVIDIA/garak"
+    license: Apache-2.0
+    language: Python
+    category: safety
+    scope: global
+    tags: [security, vulnerability-scanner, red-teaming]
+    added: "2026-12-13"
+    checked: "2026-12-13"
+    description: >-
+      A vulnerability scanner for LLMs. It probes a model or an application
+      for prompt injection, data leakage and other known failure modes.
+    description_fi: >-
+      Kielimallien haavoittuvuusskanneri. Luotaa mallia tai sovellusta
+      kehoteinjektion, tietovuotojen ja muiden tunnettujen vikatilojen
+      varalta.

@@ -1,4 +1,4 @@
-"""Offline checks that the community registry stays valid and the catalog is current."""
+"""Offline checks that the directory registry stays valid and its generated files are current."""
 
 from __future__ import annotations
 
@@ -6,22 +6,18 @@ import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "scripts" / "render_catalog.py"
-COMMUNITY_SCRIPT = ROOT / "scripts" / "render_community_table.py"
+SCRIPTS = ROOT / "scripts"
+
+
+def _load(name: str):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _load_module():
-    spec = importlib.util.spec_from_file_location("render_catalog", SCRIPT)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def _load_community_module():
-    spec = importlib.util.spec_from_file_location("render_community_table", COMMUNITY_SCRIPT)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return _load("render_catalog")
 
 
 def test_registry_is_valid():
@@ -56,18 +52,47 @@ def test_maiklubi_entry_present_and_attributed():
     assert maiklubi["repo"].startswith("https://github.com/jannemakela/maiklubi")
 
 
-def test_community_entries_have_finnish_descriptions():
+def test_every_entry_has_finnish_description_category_and_check_date():
     rc = _load_module()
-    for entry in rc.load_registry()["entries"]:
-        if not entry.get("first_party"):
-            assert entry.get("description_fi"), f"{entry['id']} is missing description_fi"
+    data = rc.load_registry()
+    categories = {c["id"] for c in data["categories"]}
+    for entry in data["entries"]:
+        assert entry.get("description_fi"), f"{entry['id']} is missing description_fi"
+        assert entry["category"] in categories, f"{entry['id']} has an unknown category"
+        assert entry["scope"] in rc.SCOPES, f"{entry['id']} has an unknown scope"
+        assert rc._is_iso_date(entry["checked"]), f"{entry['id']} needs a YYYY-MM-DD checked date"
 
 
-def test_community_table_is_up_to_date():
-    ct = _load_community_module()
-    entries = ct.load_community_entries()
-    expected_rows = ct.render_rows(entries)
-    expected_i18n = ct.render_i18n(entries)
-    current = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    assert expected_rows in current, "Run: python scripts/render_community_table.py"
-    assert expected_i18n in current, "Run: python scripts/render_community_table.py"
+def test_validation_catches_a_broken_entry():
+    rc = _load_module()
+    data = rc.load_registry()
+    broken = {**data, "entries": [*data["entries"], {"id": "x", "name": "X", "kinds": ["nope"]}]}
+    errors = rc.validate(broken)
+    assert any("unknown kind 'nope'" in e for e in errors)
+    assert any("missing required field 'category'" in e for e in errors)
+    assert any("must have a 'repo' or 'homepage'" in e for e in errors)
+
+
+def test_site_directory_is_up_to_date():
+    rd = _load("render_directory")
+    for path, rendered in rd.outputs(rd.load()).items():
+        assert path.read_text(encoding="utf-8") == rendered, (
+            f"{path.name} is stale. Run: python scripts/render_directory.py"
+        )
+
+
+def test_site_directory_lists_every_entry_in_both_languages():
+    rd = _load("render_directory")
+    data = rd.load()
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for entry in data["entries"]:
+        assert f'id="e-{entry["id"]}"' in page, f"{entry['id']} is not on the page"
+        assert f'"e.{entry["id"]}.d":' in page, f"{entry['id']} has no English text on the page"
+
+
+def test_link_checker_recognises_github_repositories():
+    cl = _load("check_links")
+    assert cl.github_repo("https://github.com/ggml-org/llama.cpp") == ("ggml-org", "llama.cpp")
+    assert cl.github_repo("https://github.com/aikarjal/wilmai/") == ("aikarjal", "wilmai")
+    assert cl.github_repo("https://github.com/owner/repo/tree/main/docs") is None
+    assert cl.github_repo("https://huggingface.co/BAAI/bge-m3") is None
